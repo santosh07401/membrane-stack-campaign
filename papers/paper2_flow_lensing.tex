@@ -1,0 +1,140 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx,amsmath,booktabs,geometry}
+\geometry{margin=2.5cm}
+\title{Does the local bulk-flow excess have a lensing counterpart?\\
+A Planck convergence test of the hidden-attractor hypothesis}
+\author{Santosh~Kumar~Ganmoor\\ \small Independent Researcher \quad
+\texttt{santosh07401@gmail.com}}
+\date{DRAFT v0.9 --- \today\ --- GATED: not for submission until the\\inhomogeneous-Malmquist forward model passes (see Submission gates)}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Peculiar-velocity surveys persistently report bulk flows at
+$100$--$200\,h^{-1}$Mpc depths exceeding $\Lambda$CDM expectations,
+most recently $\sim$400\,km\,s$^{-1}$ from CosmicFlows-4. Within
+standard gravity, any such flow requires a mass dipole: either known
+superstructures suffice, or a large hidden attractor must exist within
+a few hundred Mpc --- and an attractor of the required mass must imprint
+the Planck lensing-convergence map. We test this chain end-to-end.
+(1) Refitting CF4 against the 2MRS-predicted velocity field, we recover
+a residual flow rising from $215\pm16$\,km\,s$^{-1}$ (20--100\,Mpc) to
+$510\pm27$\,km\,s$^{-1}$ (100--200\,Mpc), directed
+$(\ell,b)\approx(287^\circ,44^\circ)$, consistent with published
+excesses; shells beyond 200\,Mpc are shown to be distance-systematics
+dominated by an error-quartile test and are discarded.
+(2) Linear theory applied to the candidate attractors (Shapley, Vela,
+Sloan Great Wall, Horologium--Reticulum) at literature masses yields a
+combined $\lesssim 1/3$ of the measured amplitude; the deficit requires
+a hidden $4$--$7\times10^{17}M_\odot$ attractor within $\sim$350\,Mpc.
+(3) Band-filtered ($8\le L\le 40$) Planck MV convergence, calibrated
+against 2000 random $19^\circ$ caps ($\sigma_\kappa = 4.4\times10^{-4}$),
+shows no excess toward the flow apex
+($\kappa_{\rm cap}=+4.1\times10^{-4}$, $+0.9\sigma$), while the hidden
+attractor requires $+2.5$--$3.6\times10^{-3}$ before filter attenuation.
+The required imprint is absent at $\ge 3\sigma$ under conservative
+attenuation. The anti-apex caps likewise show no void signature
+($+0.9$ to $+1.2\sigma$, where a sufficient ``dipole-repeller'' void
+would imprint $\sim\!-1\sigma$). If the 100--200\,Mpc flow amplitude
+survives full inhomogeneous-Malmquist treatment --- the stated
+precondition of this result --- its source is neither visible,
+sufficient, nor gravitationally dark in the usual sense: it does not
+lens. We quantify the surviving alternatives.
+\end{abstract}
+
+\section{Introduction}
+Peculiar-velocity surveys have reported, with increasing
+consistency, bulk flows at $100$--$200\,h^{-1}$Mpc depths that
+exceed the $\Lambda$CDM expectation: most recently Watkins et al.\
+(2023) find $\sim\!400\,\mathrm{km\,s^{-1}}$ at depths where the
+standard model prefers $\lesssim 250$, a $\gtrsim 3\sigma$
+tension, using the CosmicFlows-4 compilation (Tully et al.\ 2023).
+Within standard gravity such a flow admits exactly three
+explanations: (i) known superstructures suffice; (ii) a massive
+attractor exists but is hidden (optically faint, obscured, or
+beyond survey depth); or (iii) the measurement is corrupted by
+distance-indicator systematics. Horn (i) is quantitatively testable
+with linear theory; horn (iii) is the subject of a long literature;
+horn (ii), to our knowledge, has never been directly closed ---
+yet it is closable, because \emph{mass cannot hide from weak
+lensing}. Any attractor large enough to source the flow must
+imprint the Planck lensing-convergence map at a calculable level.
+This paper performs that closure: we quantify horn (i) with linear
+theory, test horn (ii) against the Planck 2018 lensing map, and
+flag precisely which parts of the chain remain exposed to horn
+(iii). A ``dipole repeller'' variant (an under-density behind the
+flow; Hoffman et al.\ 2017) is tested on the anti-apex side in the
+same framework.
+
+\section{The residual flow}
+CF4 groups vs 2MRS luminosity-weighted gravity
+($1/r^2$ kernel, completeness-weighted, $\beta$ fit globally;
+monopole term marginalised per shell). Shell decomposition table.
+Error-quartile diagnostic: in the 200--400\,Mpc shell the apparent
+dipole amplitude tracks $\sigma_u$ quartiles
+(558 $\to$ 3789\,km\,s$^{-1}$), the signature of inhomogeneous
+Malmquist bias; the shell is excluded. The 100--200\,Mpc shell
+amplitude agrees with Watkins et al.\ (2023).
+\textbf{Caveat (load-bearing):} this draft applies no inhomogeneous
+Malmquist correction to the retained shell; the result is conditional
+on its amplitude surviving that treatment, which is work in progress
+and the gate for submission.
+
+\section{Sufficiency of known attractors}
+Linear-theory $v = 2 f G \Delta M / (3 H_0 \Omega_m d^2)$ per candidate
+(mass ranges from X-ray/dynamical literature): Shapley
+37--185\,km\,s$^{-1}$; Vela 20--78; SGW 22--86; H--R 32--127. Vector
+sum over actual geometry $< 180$\,km\,s$^{-1}$. Required hidden
+attractor: $3.6\times10^{17}M_\odot$ at 250\,Mpc or
+$7.1\times10^{17}M_\odot$ at 350\,Mpc toward
+$(\ell,b)\simeq(290^\circ,40^\circ)$.
+
+\section{The lensing test}
+Planck 2018 MV $\kappa_{LM}$; band-pass $8\le L\le40$ (matched to the
+$19^\circ$ cap scale); NSIDE 256; lensing mask ($f_{\rm sky}=0.67$).
+Cap statistic: mask-weighted mean $\kappa$ in $19^\circ$ discs.
+Null distribution: 2000 random caps at $|b|>25^\circ$.
+
+\begin{table}[h]\centering
+\begin{tabular}{lcc}
+\toprule
+Cap & $\bar\kappa_{\rm cap}$ & significance \\
+\midrule
+flow apex $(287,44)$        & $+4.1\times10^{-4}$ & $+0.9\sigma$ \\
+global $V_{\rm ext}$ $(306,14)$ & $+6.8\times10^{-4}$ & $+1.5\sigma$ \\
+Shapley $(312,31)$          & $+0.1\times10^{-4}$ & $+0.0\sigma$ \\
+anti-apex $(107,-44)$       & $+5.5\times10^{-4}$ & $+1.2\sigma$ \\
+anti-apex $(126,-14)$       & $+4.3\times10^{-4}$ & $+0.9\sigma$ \\
+\midrule
+required hidden attractor   & $+25$--$36\times10^{-4}$ & --- \\
+\bottomrule
+\end{tabular}
+\caption{No cap approaches the required imprint. The attractor
+hypothesis fails at $\ge3\sigma$ even allowing 50--70\% band-filter
+attenuation (transfer function to be computed exactly for submission).}
+\end{table}
+
+\section{Surviving alternatives}
+(i) Residual distance systematics in the retained shell (the
+precondition above); (ii) a source beyond $\sim$500\,Mpc, diffuse
+enough to hide below $L=8$ --- but a coherent 400\,km\,s$^{-1}$ flow
+generated at such scales is itself a $>3\sigma$ violation of
+$\Lambda$CDM cosmic variance, trading one anomaly for a larger one;
+(iii) non-gravitational or non-standard explanations, which we do not
+pursue here.
+
+\section*{Limitations and submission gates}
+(1) Full inhomogeneous-Malmquist forward model of CF4 selection ---
+required before submission; (2) exact band-filter transfer function
+for a $19^\circ$ top-hat; (3) matched-filter cap statistic and
+covariance from FFP simulations; (4) candidate-attractor mass ranges
+need a systematic literature table with uncertainties.
+
+\begin{thebibliography}{9}
+\bibitem{tully23} Tully R.B., et al., 2023, ApJ, 944, 94 (CF4)
+\bibitem{watkins23} Watkins R., et al., 2023, MNRAS, 524, 1885
+\bibitem{hoffman17} Hoffman Y., Pomar\`ede D., Tully R.B., Courtois H., 2017, Nat.\ Astron., 1, 0036
+\bibitem{planck18} Planck Collaboration VIII, 2020, A\&A, 641, A8
+\bibitem{huchra12} Huchra J., et al., 2012, ApJS, 199, 26 (2MRS)
+\end{thebibliography}
+\end{document}

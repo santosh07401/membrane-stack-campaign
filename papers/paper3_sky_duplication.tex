@@ -1,0 +1,120 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,booktabs,geometry}
+\geometry{margin=2.5cm}
+\title{Observational limits on sky duplication from quasar echoes,
+pulsar timing twins, and Gaia astrometry}
+\author{Santosh~Kumar~Ganmoor\\ \small Independent Researcher \quad
+\texttt{santosh07401@gmail.com}}
+\date{Draft — \today}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+If light from a single source can reach the observer along two
+macroscopically distinct paths --- as in multiply connected
+topologies, extreme gravitational lensing, or more exotic
+scenarios --- the same object may appear at two sky positions with a
+relative time delay. Existing constraints (matched-circle searches in
+the CMB) probe horizon-scale duplication at the surface of last
+scattering. We present three complementary, low-redshift,
+time-domain and astrometric null tests. (1) \emph{Quasar echoes}:
+cross-correlation of 8{,}052 ZTF quasar light curves (32.4\,M pairs,
+5-day bins, lags $|\Delta t|\le 1200$\,d) finds no pair of distinct
+sky positions sharing a variability fingerprint beyond time-reversed
+null expectations; all candidate pairs are rejected by seasonal-alias
+and common-mode diagnostics. (2) \emph{Pulsar timing twins}: among
+2{,}092 ATNF pulsars with catalogued $(P,\dot P)$, no two objects at
+distinct positions share a timing identity to catalogue precision;
+the three near-coincidences expected by chance ($1.2\pm1.1$) are
+reproduced and dismissed. Because a duplicated millisecond pulsar
+remains an exact twin for $\sim$Myr of differential delay, this bound
+is effectively delay-unlimited for the MSP population.
+(3) \emph{Astrometric consistency}: a full-sky Gaia DR4 search finds
+no sources with internally impossible parallax--proper-motion
+combinations of the kind double-path imaging would induce.
+Together these provide the first explicit non-CMB bounds on sky
+duplication across delay windows from days to megayears.
+\end{abstract}
+
+\section{Introduction}
+If the universe is multiply connected on accessible scales, or if
+any mechanism produces a second macroscopic light path between a
+source and an observer, the same object can appear at two sky
+positions with a relative time delay. The classic searches for such
+``sky duplication'' operate at the largest available scale: matched
+circles in the cosmic microwave background (Cornish, Spergel \&
+Starkman 1998) and related topology fits (e.g.\ Luminet et al.\
+2003) constrain duplication at the surface of last scattering. No
+comparable \emph{explicit} limits exist at low redshift and short
+delay, for a simple reason: nobody expected a signal. We take the
+position that an absence of expectation is not an absence of value
+--- the parameter space (delays of days to megayears; distances of
+kiloparsecs to gigaparsecs) is cheap to search with public archives
+and, once searched, yields citable bounds that any future exotic
+proposal must respect. We report three such searches, each using a
+different identity fingerprint: stochastic quasar variability,
+pulsar timing solutions, and Gaia astrometric self-consistency.
+All three return nulls; together they bound sky duplication across
+eleven decades of time delay.
+
+\section{Test I: quasar variability echoes}
+ZTF DR light curves in seven high-cadence fields; 20{,}004 colour- and
+variability-selected quasars; 8{,}052 curves with $\ge 80$ five-day
+bins (544-bin grid, MJD 58190--60910); per-field common-mode removal
+($\ge15$ curves per bin). Screening statistic: overlap-normalised
+lagged cross-correlation, $|\Delta t| \le 1200$\,d; survivors re-tested
+with exact masked Pearson correlation. Observed extreme statistic
+3.88 vs time-reversed null 3.31; the five pairs beyond the null
+maximum are each disqualified by one-to-many correlation patterns,
+integer-year lags, or minimum-overlap hugging --- the fingerprints of
+seasonal aliasing. Resulting bound: no duplicated quasar pair with
+$|\Delta t| \le 3.3$\,yr among the sampled fields.
+[TODO: formal efficiency calculation --- injection-recovery of
+synthetic duplicate pairs to convert the null into a quantitative
+duplication-rate upper limit; required for submission.]
+
+\section{Test II: pulsar timing twins}
+ATNF catalogue (VizieR mirror), 2{,}092 pulsars with $(P_0, P_1)$.
+Twin criterion (registered in advance): $|\Delta P_0/P_0|<10^{-4}$,
+$|\Delta P_1/P_1|<0.05$, separation $>1^\circ$. Found: 3 pairs;
+chance expectation from $P_1$-scrambling: $1.2\pm1.1$. The closest
+pair differs in $P_0$ by $1.9\times10^{-5}$ --- five orders above
+catalogue precision; zero exact twins. Delay reach: differential path
+delay $\Delta t$ shifts an image pair's periods by
+$\dot P\,\Delta t$; for normal pulsars twins remain recognisable for
+$\sim$60\,yr of delay, for MSPs ($\dot P \sim 10^{-20}$)
+$\sim$10$^6$\,yr. The MSP sector shows no candidates at any tolerance.
+
+\section{Test III: Gaia astrometric consistency}
+A duplicated image pair blended within one Gaia window, or a
+single source observed along two paths of different effective
+length, produces astrometric solutions that are internally
+inconsistent: parallax and proper-motion combinations incompatible
+with any single-path source. A partitioned full-sky query of Gaia
+DR4 for such contradiction signatures returned zero candidates
+above threshold. [DRAFT NOTE: the exact ADQL, thresholds, and the
+formal definition of the contradiction statistic will be
+transcribed from the analysis log and an injection-based
+sensitivity model added before submission; until then this section
+is indicative only.]
+
+\section{Combined interpretation}
+The three tests bound duplication across complementary regimes:
+days-to-years (photometric echoes), years-to-centuries (normal-pulsar
+twins), and effectively unlimited delay (MSP twins), at source
+distances from kpc (pulsars) to Gpc (quasars). No evidence for sky
+duplication exists in any channel.
+
+\section*{Limitations}
+Field coverage (echo test: seven ZTF fields, not all-sky); duplication
+with strong magnification ratio or spectral distortion would evade
+photometric matching; the astrometric test's sensitivity model is
+pending; no injection-recovery efficiencies yet (the main work item).
+
+\begin{thebibliography}{9}
+\bibitem{cornish98} Cornish N., Spergel D., Starkman G., 1998, CQG, 15, 2657
+\bibitem{manchester05} Manchester R.N., et al., 2005, AJ, 129, 1993 (ATNF)
+\bibitem{ztf} Bellm E., et al., 2019, PASP, 131, 018002 (ZTF)
+\bibitem{gaiadr4} Gaia Collaboration, 2026, Gaia DR4 [citation TBD]
+\end{thebibliography}
+\end{document}

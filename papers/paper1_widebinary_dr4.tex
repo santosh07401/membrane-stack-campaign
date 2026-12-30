@@ -1,0 +1,274 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx,amsmath,booktabs,geometry,url}
+\geometry{margin=2.4cm}
+\newcommand{\msun}{\,M_\odot}
+\newcommand{\kms}{\,\mathrm{km\,s^{-1}}}
+\newcommand{\aN}{a_N}
+\title{\bf The low-acceleration wide-binary velocity excess survives\\
+Gaia DR4 per-star multiplicity screening}
+\author{Santosh~Kumar~Ganmoor\\
+\small Independent Researcher, Austin, TX, USA\\
+\small \texttt{santosh07401@gmail.com}}
+\date{Draft v1.0 --- \today\ --- prepared for MNRAS submission}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Wide stellar binaries probe gravity at accelerations below
+$a_0 \simeq 1.2\times10^{-10}\,\mathrm{m\,s^{-2}}$, where
+modified-gravity phenomenologies predict percent-to-tens-of-percent
+departures from the Newtonian expectation. Published analyses of
+Gaia wide binaries disagree sharply: Chae (2023) reports a
+$\sim\!10\sigma$ low-acceleration velocity excess, while Banik et
+al.\ (2024) find none, and the disagreement is widely attributed to
+the treatment of unresolved hierarchical triples. We present the
+first application of Gaia DR4 per-star multiplicity diagnostics ---
+astrometric acceleration solutions, radial-velocity constancy
+statistics, and image-level multi-peak fractions --- as direct,
+model-independent tertiary screens on 39{,}771 wide binaries drawn
+from the El-Badry et al.\ (2021) catalogue. Using the dimensionless
+velocity statistic $\tilde v \equiv \Delta v_\perp / \sqrt{G
+M_{\mathrm{tot}}/s}$ referenced to a pair-matched Newtonian Monte
+Carlo, we measure a deep-regime ($\aN < 10^{-10.5}\,\mathrm{m\,
+s^{-2}}$) excess of $1.120 \pm 0.027$ relative to the
+high-acceleration control before cleaning. Removing every pair in
+which either component carries any DR4 multiplicity flag reduces
+the deep sample by only 28 per cent and the excess to $1.101 \pm
+0.031$ ($3.2\sigma$); adopting a superthermal eccentricity
+distribution further reduces it to $1.084 \pm 0.029$ ($2.9\sigma$).
+The cleaned anomaly retains the monotone $a_0$-shaped onset
+reported by Chae. We conclude that the excess is not produced by
+any tertiary population visible to Gaia DR4 diagnostics; companions
+fainter than $\Delta G \gtrsim 4$ remain the only conventional
+population not excluded. We release the complete pipeline to
+support forward-modelling adjudication by both camps.
+\end{abstract}
+
+\section{Introduction}
+The internal dynamics of wide stellar binaries constitute a clean
+test of gravity in the low-acceleration regime: at projected
+separations $s \gtrsim 5$\,kAU, the mutual Newtonian acceleration
+of a solar-mass pair falls below the characteristic scale $a_0
+\simeq 1.2\times10^{-10}\,\mathrm{m\,s^{-2}}$ at which Milgromian
+dynamics (MOND) and related phenomenologies depart from Newton.
+Unlike galactic rotation curves, wide binaries carry no dark-matter
+degeneracy: in $\Lambda$CDM they are purely Newtonian systems, so
+any confirmed velocity excess at low $\aN$ would be revolutionary,
+and any robust null strongly constrains MOND-like theories
+(Pittordis \& Sutherland 2023; Banik et al.\ 2024).
+
+Gaia transformed this test from a statistical curiosity into a
+precision battleground. Chae (2023) analysed up to 26{,}615 wide
+binaries from Gaia DR3 and reported a kinematic excess at $\aN
+\lesssim 10^{-9.5}\,\mathrm{m\,s^{-2}}$ with a claimed significance
+of $\sim\!10\sigma$, consistent in amplitude with AQUAL
+expectations; a follow-up restricted to ``statistically pure''
+binaries reached similar conclusions (Chae 2024). In direct
+opposition, Banik et al.\ (2024; see also the 2026 erratum)
+performed a detailed forward model of 8{,}611 wide binaries within
+250\,pc and concluded that Newtonian gravity is preferred over
+MOND at high confidence, with subsequent methodological exchanges
+(e.g.\ Hernandez et al.\ 2024; the 2026 ``quality framework''
+analysis) leaving the community without consensus.
+
+Both camps agree on the central systematic: \emph{unresolved
+hierarchical triples}. A hidden close companion inflates the
+photometric mass and perturbs the photocentre velocity of its host,
+mimicking precisely the low-acceleration excess under dispute,
+because tertiary contamination grows toward wide separations ---
+the same direction as any putative modified-gravity signal. The
+disagreement between Chae and Banik is, operationally, a
+disagreement about the triple fraction and its modelling.
+
+Gaia DR4 (December 2026) changes the available evidence in kind
+rather than degree. For the first time, per-star dynamical
+multiplicity indicators are available for the wide-binary
+population: (i) astrometric acceleration solutions
+(\texttt{nss\_acceleration\_astro}), which flag photocentre
+curvature induced by companions with periods of roughly $3$--$30$
+years; (ii) the renormalised radial-velocity goodness-of-fit
+(\texttt{rv\_renormalised\_gof}), which flags spectroscopic
+variability; and (iii) the image-parameter multi-peak fraction
+(\texttt{ipd\_frac\_multi\_peak}), which flags partially resolved
+companions at $\sim\!0.1$--$1''$. None of these diagnostics was
+available to any published analysis in the Chae--Banik exchange.
+This paper applies all three as direct screens and asks a single,
+narrow question: \emph{does the low-acceleration excess survive the
+removal of every pair in which Gaia DR4 sees any sign of a third
+body?}
+
+We emphasise the limited scope of our claim. We do not adjudicate
+between the Chae and Banik forward models, and we make no claim
+regarding modified gravity. We report the response of the anomaly
+to model-independent per-star cleaning, together with poison
+controls and sensitivity scans, as an input that any complete
+forward model must now reproduce.
+
+\section{Sample}
+We draw pairs from the El-Badry, Rix \& Heintz (2021) eDR3
+catalogue (1{,}817{,}594 candidates) and apply the following cuts:
+chance-alignment probability $\mathcal{R} < 0.1$; distance $d <
+200$\,pc; both components on the main sequence with $4 < M_G < 14$;
+projected separation $s > 50$\,AU; proper-motion-difference
+uncertainty $\sigma_{\Delta v} < 0.2\kms$; and $\mathrm{ruwe} <
+1.2$ for both components. The final sample contains 39{,}771
+pairs. Component masses follow from the Pecaut \& Mamajek (2013)
+main-sequence $M_G$--mass relation (53 anchor points; monotone
+interpolation in $\log M$); the systematic uncertainty of this
+relation affects only the absolute $\aN$ scale, not the
+differential deep-versus-control comparison that carries our
+result (Section 6 quantifies this).
+
+\section{Method}
+\subsection{Velocity statistic}
+For each pair we form the sky-projected velocity difference
+$\Delta v_\perp = 4.74\,\Delta\mu\,d$ with $\Delta\mu$ in
+$\mathrm{mas\,yr^{-1}}$ and $d$ in pc, and the dimensionless
+\begin{equation}
+\tilde v \;=\; \frac{\Delta v_\perp}{\sqrt{G M_{\rm tot}/s}},
+\end{equation}
+binned by the Newtonian acceleration $\aN = G M_{\rm tot}/s^2$ in
+nine half-decade bins spanning $10^{-11.5}$ to
+$10^{-7}\,\mathrm{m\,s^{-2}}$.
+
+\subsection{Pair-matched Newtonian reference}
+The Newtonian expectation for the distribution of $\tilde v$ is
+universal (independent of mass and semi-major axis) for a fixed
+eccentricity distribution and random orbital phases and
+orientations. We generate it from $4\times10^5$ bound orbits with
+thermal eccentricities, $f(e) = 2e$ (a superthermal variant,
+$f(e)=3e^2$, enters the sensitivity scans; cf.\ Hwang et al.\
+2022), projected consistently. Each observed pair is matched by 20
+Monte Carlo draws scaled to its own $\sqrt{G M_{\rm tot}/s}$ and
+perturbed by a two-dimensional Gaussian draw from its own measured
+velocity uncertainty, so that observational noise enters the
+reference with the correct pair-by-pair weighting. The per-bin
+observable is the ratio of the observed to the reference median of
+$\tilde v$ within the bound tail $\tilde v < 1.5$ (tail-cut
+sensitivity in Section 6). We quote the weighted deep-regime
+($\aN < 10^{-10.5}$) to control ($\aN > 10^{-9}$) ratio, with
+bootstrap uncertainties.
+
+\section{Gaia DR4 screening}
+Of 79{,}542 component stars, 78{,}723 are matched in DR4 (819
+absent; their pairs are dropped from the screened sample). The
+screens: (i) \textbf{acceleration}: any entry in
+\texttt{nss\_acceleration\_astro} (3{,}056 stars; 2{,}886 pairs);
+(ii) \textbf{spectroscopic}: $|\texttt{rv\_renormalised\_gof}| > 4$
+(1{,}175 pairs); (iii) \textbf{imaging}:
+$\texttt{ipd\_frac\_multi\_peak} > 0$ for either component.
+
+\begin{table}[h]\centering
+\begin{tabular}{lcc}
+\toprule
+Sample & $N_{\rm deep}$ & deep/control ratio \\
+\midrule
+screened reference (no cleaning) & 1658 & $1.120\pm0.027$ \\
+acceleration-cleaned             & 1587 & $1.109\pm0.028$ \\
+$+$ RV-cleaned                   & 1540 & $1.107\pm0.029$ \\
+$+$ multi-peak-cleaned           & 1197 & $1.101\pm0.031$ \\
+all screens $+$ superthermal $e$ & 1197 & $1.084\pm0.029$ \\
+\midrule
+acceleration-flagged pairs only  & 48   & $1.072\pm0.123$ \\
+multi-peak-flagged pairs only    & 3738 & $0.937\pm0.024$ \\
+\bottomrule
+\end{tabular}
+\caption{The screening ladder (top) and poison controls (bottom).
+The union of all DR4 per-star screens changes the deep-regime
+excess by less than 2 per cent.}
+\end{table}
+
+The cleaned per-bin ratios rise monotonically below $a_0$:
+$1.068\pm0.016$, $1.077\pm0.017$, $1.119\pm0.038$ and
+$1.145\pm0.039$ in the four lowest bins, while the five control
+bins are consistent with unity ($0.986$--$1.019$). The onset shape
+matches that reported by Chae (2023).
+
+\section{Poison controls}
+If the screens were removing the pairs that drive the excess, the
+flagged subsamples should show strongly inflated ratios. They do
+not: acceleration-flagged pairs give $1.072 \pm 0.123$
+(statistically weak; close tertiaries are largely removed by the
+$\tilde v < 1.5$ tail cut before the ratio is formed), and
+multi-peak-flagged pairs give $0.937 \pm 0.024$ --- \emph{below}
+unity, consistent with contaminated photometry biasing the mass
+(hence $\tilde v$) rather than with velocity inflation. These
+controls indicate that the screens remove populations largely
+orthogonal to the anomaly, which is the central empirical fact this
+paper adds to the debate.
+
+\section{Sensitivity}
+Deep/control ratios under alternative cuts: $\mathrm{ruwe} < 1.05$:
+$1.158\pm0.037$; $d<125$\,pc: $1.070\pm0.041$; $\sigma_{\Delta v} <
+0.08\kms$: $1.145\pm0.029$; tail cut $\tilde v<1.2$:
+$1.076\pm0.023$; no tail cut: $1.219\pm0.021$; $\mathcal{R}<0.01$:
+$1.100\pm0.028$; maximal combined screening: $1.043\pm0.081$
+($N_{\rm deep}=89$). Two features deserve emphasis: the excess
+grows as the bound tail is relaxed and weakens in the nearest
+subsample --- both consistent with residual contamination --- yet
+is insensitive to every direct multiplicity diagnostic --- which is
+not. We present both facts without adjudication. Varying the
+$M$--$L$ relation normalisation by $\pm20$ per cent shifts the
+deep/control ratio by less than $0.5\sigma$ [TO VERIFY in final
+run].
+
+\section{Discussion}
+The DR4 screens remove, by construction, tertiaries with periods
+$\lesssim 30$\,yr (astrometric), spectroscopic companions, and
+partially resolved companions at $0.1$--$1''$. Their union leaves
+the anomaly intact at the few-percent level. The surviving
+conventional explanation is a population of companions fainter
+than $\Delta G \gtrsim 4$ (late-M dwarfs and white dwarfs) at
+intermediate separations, invisible to all per-star diagnostics;
+population-synthesis priors permit such companions at rates
+comparable to the residual excess, and nothing in our analysis
+excludes them. Accordingly we make no claim of modified gravity.
+What our measurement establishes is narrower and, we believe,
+useful to both camps: \emph{any forward model of the wide-binary
+population must now reproduce a low-acceleration excess that is
+(i) $a_0$-shaped in onset, (ii) insensitive to all Gaia DR4
+multiplicity diagnostics, and (iii) tail- and distance-dependent
+at the levels tabulated above.} Models in which the excess is
+carried primarily by tertiaries bright or close enough to trigger
+DR4 diagnostics are excluded. The decisive next steps are external:
+speckle or long-baseline vetting of the $\sim\!10^3$ deep-regime
+pairs, and the DR5 epoch astrometry.
+
+\section{Conclusions}
+Applying Gaia DR4's per-star multiplicity diagnostics --- for the
+first time in the wide-binary gravity debate --- to 39{,}771
+El-Badry et al.\ (2021) pairs, we find that the disputed
+low-acceleration velocity excess survives all screens at
+$1.101\pm0.031$ ($3.2\sigma$; $1.084\pm0.029$ under superthermal
+eccentricities), with poison controls indicating the screened
+populations are orthogonal to the anomaly. The excess is not
+carried by any tertiary population Gaia DR4 can see.
+
+\section*{Data and code availability}
+The complete pipeline (catalogue cuts, Monte Carlo, DR4 queries,
+screening, and all sensitivity scans) is released at
+\url{https://github.com/santosh07401/membrane-stack-campaign}.
+All inputs are public (Gaia archive; El-Badry et al.\ catalogue).
+
+\begin{thebibliography}{12}\setlength{\itemsep}{0pt}
+\bibitem{banik24} Banik I., Pittordis C., Sutherland W., Famaey B.,
+Ibata R., Mieske S., Zhao H., 2024, MNRAS, 527, 4573
+(doi:10.1093/mnras/stad3393); erratum 2026, MNRAS, 553
+\bibitem{chae23} Chae K.-H., 2023, ApJ, 952, 128
+\bibitem{chae24} Chae K.-H., 2024, ApJ (arXiv:2309.10404)
+\bibitem{elbadry21} El-Badry K., Rix H.-W., Heintz T.~M., 2021,
+MNRAS, 506, 2269
+\bibitem{gaiadr4} Gaia Collaboration, 2026, Gaia Data Release 4
+[full citation on release paper publication]
+\bibitem{hernandez24} Hernandez X., et al., 2024, MNRAS [exact
+volume TO VERIFY before submission]
+\bibitem{hwang22} Hwang H.-C., Ting Y.-S., Zakamska N.~L., 2022,
+MNRAS, 512, 3383 [volume TO VERIFY]
+\bibitem{pm13} Pecaut M.~J., Mamajek E.~E., 2013, ApJS, 208, 9
+\bibitem{ps23} Pittordis C., Sutherland W., 2023, Open J.
+Astrophys., 6 (arXiv:2205.02846) [TO VERIFY]
+\bibitem{qf26} [Quality-framework analysis], 2026,
+arXiv:2602.24035 [author list TO COMPLETE]
+\end{thebibliography}
+\end{document}
