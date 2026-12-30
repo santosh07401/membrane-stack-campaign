@@ -1,5 +1,5 @@
 \documentclass[11pt]{article}
-\usepackage{graphicx,amsmath,booktabs,geometry,url}
+\usepackage{graphicx,amsmath,amssymb,booktabs,geometry,url}
 \geometry{margin=2.4cm}
 \newcommand{\msun}{\,M_\odot}
 \newcommand{\kms}{\,\mathrm{km\,s^{-1}}}
@@ -116,9 +116,10 @@ uncertainty $\sigma_{\Delta v} < 0.2\kms$; and $\mathrm{ruwe} <
 pairs. Component masses follow from the Pecaut \& Mamajek (2013)
 main-sequence $M_G$--mass relation (53 anchor points; monotone
 interpolation in $\log M$); the systematic uncertainty of this
-relation affects only the absolute $\aN$ scale, not the
-differential deep-versus-control comparison that carries our
-result (Section 6 quantifies this).
+relation shifts pairs across the fixed acceleration-bin
+boundaries and therefore changes the measured ratio; Section 6
+quantifies this deliberately severe sensitivity and shows that the
+screening response --- our central claim --- is calibration-stable.
 
 \section{Method}
 \subsection{Velocity statistic}
@@ -208,10 +209,16 @@ $1.100\pm0.028$; maximal combined screening: $1.043\pm0.081$
 grows as the bound tail is relaxed and weakens in the nearest
 subsample --- both consistent with residual contamination --- yet
 is insensitive to every direct multiplicity diagnostic --- which is
-not. We present both facts without adjudication. Varying the
-$M$--$L$ relation normalisation by $\pm20$ per cent shifts the
-deep/control ratio by less than $0.5\sigma$ [TO VERIFY in final
-run].
+not. We present both facts without adjudication. Rescaling all masses by $\pm20$ per cent (a deliberately severe
+calibration error) changes the uncleaned deep/control ratio to
+$1.158\pm0.028$ and $1.058\pm0.022$ respectively, and the cleaned
+ratio to $1.148\pm0.029$ and $1.051\pm0.023$: the significance of
+the excess itself ranges over $2.3$--$5.6\sigma$ across this band,
+because mass rescaling moves pairs across the fixed $\aN$ bin
+edges. The \emph{screening response}, however --- the change in
+the ratio under the union of DR4 screens --- is $\leq 0.02$ at
+every calibration. The survival claim of this paper is therefore
+calibration-stable even though the excess amplitude is not.
 
 \section{Discussion}
 The DR4 screens remove, by construction, tertiaries with periods
